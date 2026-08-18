@@ -1,0 +1,3 @@
+interface:
+  display_name: "Paper Forensics"
+  short_description: "Audit papers, source data, figures, citations, and reproducibility for integrity risks."
