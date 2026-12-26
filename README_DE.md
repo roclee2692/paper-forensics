@@ -6,6 +6,8 @@
 
 Paper Forensics ist ein Agent-Skill zur Integritätsprüfung wissenschaftlicher Arbeiten, Preprints, Abschlussarbeiten, Quelldaten, Abbildungen, Tabellen, Literaturverzeichnisse und Benchmarks. Er enthält einen Prüfablauf, fachspezifische Checklisten, Evidenzstufen und zwei eigenständig nutzbare Python-Skripte. Ziel sind überprüfbare Auffälligkeiten, nicht die automatische Feststellung wissenschaftlichen Fehlverhaltens oder KI-generierter Inhalte.
 
+Der agentengestützte Prüfablauf umfasst außerdem Plagiats- und Paper-Mill-Risiken, die Gültigkeit von Zitaten, Benchmark-Leakage, Reproduzierbarkeit und Herkunftsnachweise; dies sind Prüfthemen, keine in beiden Skripten implementierten Funktionen.
+
 ## Grundprinzipien
 
 - Prüfung als Beweissicherung und Hypothesenprüfung, nicht als Anschuldigung; Fehler, fragwürdige Praktiken, mit Fälschung oder Erfindung vereinbare Auffälligkeiten und nachgewiesenes Fehlverhalten unterscheiden.
