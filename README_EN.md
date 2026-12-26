@@ -6,6 +6,8 @@
 
 Paper Forensics is an agent skill for research-integrity screening of papers, preprints, theses, source data, figures, tables, citation lists and benchmarks. It supplies an audit workflow, domain checklists, evidence grading and two standalone Python scripts to surface anomalies worth investigating, not to automatically establish misconduct or detect AI-generated content.
 
+The agent-assisted workflow also covers plagiarism and paper-mill risk, citation validity, benchmark leakage, reproducibility and provenance; these are audit topics, not capabilities implemented by both scripts.
+
 ## Philosophy
 
 - Treat an audit as evidence preservation and hypothesis testing, not accusation. Separate errors, questionable practices, fabrication/falsification-compatible anomalies and established misconduct.
