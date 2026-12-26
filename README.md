@@ -1,124 +1,111 @@
 # Paper Forensics 论文取证 / 学术诚信审计
 
-> Audit the credibility and research integrity of academic papers **before** deep reading.
-> 在精读论文之前，先审计其可信度与研究诚信。
+简体中文 | [English](README_EN.md) | [Deutsch](README_DE.md)
 
-Paper Forensics is a ready-to-use agent skill for screening academic papers, preprints, theses, datasets, figures, tables, citation lists, benchmarks, and source-data packages for signs of **fabrication, falsification, plagiarism, paper-mill production, AI-generated content, statistical inconsistency, image reuse/manipulation, benchmark leakage, irreproducibility, or suspicious provenance**.
+> 先审计论文的可信度与研究诚信，再决定如何精读。
 
-Paper Forensics 是一个开箱即用的 Agent 技能（skill），用于筛查论文、预印本、学位论文、数据集、图表、引用列表、基准测试与源数据包，识别**数据捏造、篡改、剽窃、论文工厂产物、AI 生成内容、统计不一致、图像复用/篡改、基准泄漏、不可复现、来源可疑**等诚信风险信号。
+Paper Forensics 是一个面向 Agent 的科研诚信筛查技能，适用于论文、预印本、学位论文、源数据、图表、引用列表和基准测试。它提供审计流程、学科检查清单、证据分级和两个可独立运行的 Python 脚本，用于发现值得复核的异常，而不是自动鉴定学术不端或 AI 生成内容。
 
----
+## 核心理念
 
-## Philosophy 核心理念
+- 将审计视为证据保全与假设检验，而非指控；区分错误、可疑操作、与捏造或篡改相容的异常以及已确认的不端行为。
+- 优先使用出版商文件、原始数据、代码、预注册和官方结论；记录从主张到原始证据的证据链。
+- 能重算就不目测；主动检验最合理的良性解释。
+- 检测器命中不等于实锤，未命中也不表示论文已经验证无误。
 
-Treat every audit as an **evidence-preservation and hypothesis-testing task**, not an accusation task. The goal is to find reproducible anomalies, estimate integrity risk, and identify the next decisive check.
+## 功能特性
 
-每一次审计都被视为**证据保全与假设检验**任务，而非指控任务。目标是找出可复现的异常、评估诚信风险等级，并定位下一个决定性检查项。
-
-- Separates **error / questionable practice / fabrication-compatible anomaly / established misconduct**. 区分错误、可疑操作、可兼容造假之异常、已定论的不端行为。
-- Never infers intent from a suspicious pattern alone. 绝不单凭可疑模式推断作者意图。
-- Prefers primary sources: publisher files, repositories, raw data, code, preregistration. 优先一手来源：出版商文件、数据仓库、原始数据、代码、预注册。
-- **Recomputes rather than eyeballs.** 能重算就不目测。
-- A failed detector is not exculpatory; a detector hit is not proof. 检测器未命中不等于清白，命中也不等于实锤。
-
-## Features 功能特性
-
-| | |
+| 模块 | 说明 |
 |---|---|
-| 🧭 **3 audit modes 三档审计模式** | Quick screen（快速筛查）· Standard audit（标准审计）· Deep audit（深度审计） |
-| 📊 **Evidence grading 证据分级** | G0–G4 严重度分级 × low/medium/high 置信度 |
-| 🔬 **Numeric forensics 数值取证** | `numeric_forensics.py`：固定比例 / 仿射关系 / 常数和差积 / 重复行列 / 低有效秩 / 末位数字分布扫描 |
-| 🖼️ **Image forensics 图像取证** | `image_similarity.py`：6 种变换（水平/垂直翻转、旋转 90/180/270°）下的面板复用与拼接初筛 |
-| 📚 **Domain playbooks 学科手册** | 10 个领域（生物医学/临床/化学/物理/心理社科/数学/CS-AI/人文/法律/地学）的舞弊模式与检查清单 |
-| ⚖️ **Evidence & reporting rules 证据与报告规则** | 假阳性控制清单、措辞纪律、多重比较纪律、风险标签 |
-| 📖 **Famous-case casebook 案例库** | Schön、黄禹锡、Stapel、STAP、Wansink、论文工厂等 12 个经典案例及可迁移的检测经验 |
+| 三档审计 | 快速筛查、标准审计、深度审计，按问题选择 |
+| 证据分级 | G0–G4 严重度及低、中、高置信度 |
+| 数值取证 | 固定比例、仿射关系、常数和/差/积、重复行列、低矩阵数值秩、各小数位数字分布 |
+| 图像取证 | 原图、水平/垂直翻转及 90/180/270° 旋转下的整图/图版复用线索；相关系数、dHash、可选 ORB |
+| 学科手册 | 生物医学、临床、化学、物理/工程、心理/社科/经济、数学、CS/AI、人文、法律、地学/环境共 10 个领域 |
+| 证据与报告 | 假阳性控制、措辞纪律、多重比较、风险标签 |
+| 案例库 | 12 个案例或主题，包括 Schön、黄禹锡、Stapel、STAP、Wansink、论文工厂以及生成式 AI 法律引用错误；提供可检验的经验，不作类比定罪 |
 
-## Repository structure 仓库结构
+## 仓库结构
 
-```
-paper-forensics/
-├── SKILL.md                        # Skill 主入口 / Main entry (frontmatter: name + description)
-├── references/
-│   ├── casebook.md                 # 经典不端案例与检测经验 / Famous cases & lessons
-│   ├── domain-playbooks.md         # 10 学科舞弊模式与检查清单 / Domain-specific playbooks
-│   ├── evidence-and-reporting.md   # 证据阶梯、假阳性控制、措辞纪律 / Evidence & reporting rules
-│   └── sources-and-tools.md        # 诚信数据库、数据仓库、统计方法 / Integrity databases & tools
-├── scripts/
-│   ├── numeric_forensics.py        # 数值表异常扫描（lead generator，非判定器）
-│   └── image_similarity.py         # 图像面板复用初筛（triage detector，非判定器）
-└── agents/
-    └── openai.yaml                 # OpenAI 风格 agent 显示元数据 / Agent display metadata
-```
+- [SKILL.md](SKILL.md)：技能入口、流程、证据等级、报告模板。
+- [references/casebook.md](references/casebook.md)：案例与经验。
+- [references/domain-playbooks.md](references/domain-playbooks.md)：10 个领域的检查清单。
+- [references/evidence-and-reporting.md](references/evidence-and-reporting.md)：证据与报告规则。
+- [references/sources-and-tools.md](references/sources-and-tools.md)：数据库、数据仓库与统计工具。
+- [scripts/numeric_forensics.py](scripts/numeric_forensics.py)：源数据数值异常扫描。
+- [scripts/image_similarity.py](scripts/image_similarity.py)：图版复用候选筛查。
+- [agents/openai.yaml](agents/openai.yaml)：OpenAI 风格的技能显示元数据。
 
-## Installation 安装
+## 安装
 
-### As an agent skill（作为 Agent 技能）
-
-Copy the `paper-forensics/` directory into your agent's skill folder, for example:
-
-将 `paper-forensics/` 目录复制到你的 Agent 技能目录，例如：
+### 作为 Agent 技能
 
 ```bash
-# Claude Code / Codex
-cp -r paper-forensics ~/.claude/skills/          # or ~/.codex/skills/
-# DeepSeek Harness (DSH)
-cp -r paper-forensics "$HOME/.dsh/skills/"
+git clone https://github.com/roclee2692/paper-forensics.git
+# 选择实际使用的宿主，仅在目标目录尚无同名技能时复制：
+mkdir -p "$HOME/.agents/skills"
+cp -r paper-forensics "$HOME/.agents/skills/"    # Codex
+# Claude Code:
+# mkdir -p "$HOME/.claude/skills"
+# cp -r paper-forensics "$HOME/.claude/skills/"
+# DeepSeek Harness:
+# mkdir -p "${DSH_HOME:-$HOME/.dsh}/skills"
+# cp -r paper-forensics "${DSH_HOME:-$HOME/.dsh}/skills/"
 ```
 
-The skill is auto-discovered from `SKILL.md`'s frontmatter (`name: paper-forensics`). Restart the agent session to load it.
+技能由 `SKILL.md` 的 frontmatter（`name: paper-forensics`）描述。实际发现机制取决于宿主及其版本；Codex 的项目级位置也包括 `.agents/skills/`，旧版本可能使用 `~/.codex/skills/`。如未发现技能，重新打开会话并检查宿主配置。参考 [Codex skills 文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)、[Claude Code skills 文档](https://code.claude.com/docs/en/skills) 和 [DeepSeek Harness skill filesystem](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md)。
 
-技能通过 `SKILL.md` 的 frontmatter（`name: paper-forensics`）自动发现，重启会话后生效。
-
-### As a standalone tool（作为独立工具使用）
+### 独立运行 Python 脚本
 
 ```bash
-# Numerical scan 数值扫描（需要 numpy / pandas / scipy）
+cd paper-forensics
+python -m venv .venv
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install numpy pandas scipy openpyxl opencv-python
+# 旧版 .xls 文件另需：python -m pip install xlrd
+
 python scripts/numeric_forensics.py DATA.xlsx --sheet "Sheet1" --out audit.json
 python scripts/numeric_forensics.py DATA.csv --out audit.json
-
-# Image duplicate/reuse triage 图像复用初筛（需要 opencv-python）
 python scripts/image_similarity.py panels/ --out image_pairs.csv
 ```
 
-## Usage 用法
-
-Ask your agent, for example: 直接对你的 Agent 说，例如：
-
-- *"Check whether this paper shows signs of fabrication: <DOI / PDF / preprint link>"* — *"帮我查一下这篇论文有没有造假迹象：<DOI / PDF / 预印本链接>"*
-- *"Audit the source data in this table for deterministic relationships."* — *"审计这个表格里的源数据是否存在确定性生成关系。"*
-- *"Do these figure panels contain reused or manipulated images?"* — *"这些图版是否存在复用或篡改？"*
-
-The agent will select the lightest sufficient audit mode (quick screen → standard → deep) and produce a structured report following the template in `SKILL.md`.
-
-Agent 会选用最轻量且足够的审计模式（快速筛查 → 标准审计 → 深度审计），并按照 `SKILL.md` 中的模板输出结构化报告。
-
-## Dependencies 依赖
-
-| Script 脚本 | Packages 依赖包 |
+| 脚本 | 依赖与输入 |
 |---|---|
-| `numeric_forensics.py` | `numpy`, `pandas`, `scipy` |
-| `image_similarity.py` | `opencv-python` (`cv2`), `numpy` |
+| 数值扫描 | numpy、pandas、scipy；CSV、TSV（及制表符分隔 TXT），Excel .xlsx/.xlsm 需 openpyxl，.xls 需 xlrd。未指定 `--sheet` 时扫描所有 Excel 工作表。参见 [pandas.read_excel](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html)。 |
+| 图像筛查 | numpy、opencv-python（或无 GUI 环境的 opencv-python-headless，二选一）；递归读取 PNG、JPEG、TIFF、BMP、WebP 等受支持的图像，转换为灰度。输入应为已提取的图版，而非整篇 PDF。 |
 
-Both scripts are **lead generators, not verdict engines** — always verify flagged cells/panels against the original files and their experimental meaning.
+## 用法
 
-两个脚本都是**线索生成器而非判定引擎**——对命中的单元格/图版，务必回到原始文件与实验语义中人工核实。
+例如向 Agent 提问：
 
-## Evidence grading 证据分级
+- “帮我查一下这篇论文有没有造假迹象：<DOI / PDF / 预印本链接>。”
+- “检查表格里的独立测量是否存在异常的确定性关系。”
+- “筛查这些图版中可能的复用候选。”
 
-- **G0** — no material signal found 未发现实质信号（≠ 论文被证明没问题）
-- **G1** — reporting / data-management issue 报告或数据管理问题（错别字、标签不一致、元数据缺失）
-- **G2** — reproducible anomaly 可复现异常（不可能的算术、不存在的引文、源数据不匹配、重复图版）
-- **G3** — strong fabrication/falsification-compatible pattern 强烈疑似捏造/篡改的模式
-- **G4** — established misconduct / unreliable record 已定论的不端行为/不可靠记录
+由宿主 Agent 选择足够的审计模式，获取有权限的资料，依据 [SKILL.md](SKILL.md) 生成结构化报告。Python 脚本不会自动获取论文、核验引用、执行完整的科研复现或给出 G0–G4 等级。
 
-Every finding carries a confidence level: `low / medium / high`. 每条发现都带有置信度：低 / 中 / 高。
+## 方法边界与复核
 
-## Disclaimer 免责声明
+- **数值：** 默认至少 4 个有效观测用于成对关系分析，最多保留 80 个数值列；数字分布诊断需要至少 50 个有限数值。检查 JSON 中的每个工作表是否有 `error`。由归一化、派生变量、共享对照、四舍五入等产生的关系可能完全合理。小数位均匀性检验必须结合测量精度与多重比较，不单独用作造假判据。
+- **图像：** 默认先取排序后最多 300 个路径，跳过无法读取的图像，最多输出 200 个候选。相关系数取绝对值，dHash 和 ORB 是启发式指标；ORB 未做几何一致性验证。任一阈值达到即可进入候选列表，不是独立证据的联合确认。它不是专门的拼接定位、AI 生成检测或完整的裁剪复用检测器。
+- **低信息图像：** 两张不同亮度的纯灰图也可能有相同 dHash。筛查前排除并记录空白或低信息图版，结合原始图像、比例尺、实验标签与共享对照复核。候选列表及其截断不能视为覆盖所有复用情况。
+- **本次合成数据冒烟测试：** 在 Python 3.12、numpy 2.3.5、pandas 2.2.3、scipy 1.17.0、openpyxl 3.1.5、opencv-python-headless 5.1.0.95 下，同一 6 行 CSV/XLSX 返回相同结果且识别出 y = 3x；人工生成的图像及其水平翻转被识别，同时两张不同亮度纯灰图也因 dHash 距离为 0 而入选（相关系数和 ORB 均为 0）。这仅验证脚本行为，不是准确率、真实论文审计或完整宿主集成测试。
 
-Paper Forensics is an analytical aid for research-integrity screening. It does **not** determine whether an author committed misconduct, and its outputs must not be used as a basis for accusations by themselves. Intent can rarely be inferred from a PDF alone; institutional investigations and direct provenance evidence are the only authoritative sources.
+## 证据分级
 
-Paper Forensics 是研究诚信筛查的分析辅助工具。它**不**判定作者是否构成学术不端，其输出本身也不得作为指控依据。仅凭一篇 PDF 几乎无法推断意图；机构调查与直接溯源证据才是唯一权威来源。
+- **G0**：已执行检查未发现实质信号，不证明论文有效。
+- **G1**：报告或数据管理问题。
+- **G2**：可复现异常。
+- **G3**：与捏造/篡改相容的强异常模式。
+- **G4**：已确认的不端行为或不可靠记录，需要相应官方结论或直接溯源证据。
 
-## License 许可证
+每条发现另附低/中/高置信度。详见 [证据与报告规则](references/evidence-and-reporting.md)。
 
-MIT — see [LICENSE](LICENSE).
+## 免责声明
+
+本项目是科研诚信筛查的分析辅助工具，不判定作者是否构成学术不端。不得仅凭检测结果指控个人；通常需要检查原始来源、排除合理解释，并依赖适用的机构调查或确凿溯源证据。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
